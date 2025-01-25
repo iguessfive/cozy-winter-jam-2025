@@ -79,7 +79,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="Panel/VBoxContainer/VBoxContainer/HBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "VFX"
+text = "SFX"
 label_settings = SubResource("LabelSettings_dmkel")
 
 [node name="HSlider" type="HSlider" parent="Panel/VBoxContainer/VBoxContainer/HBoxContainer2"]

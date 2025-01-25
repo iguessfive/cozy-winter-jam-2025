@@ -18,7 +18,7 @@ func _physics_process(delta: float) -> void:
 		player_animation.play("run")
 	else: 
 		player_animation.play("idle")
-	
+
 	SharedData.player_position = global_position
 	
 	move_and_slide()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://7lt3d1x0q8kq"]
+[gd_scene load_steps=23 format=3 uid="uid://7lt3d1x0q8kq"]
 
 [ext_resource type="Script" path="res://npc/npc.gd" id="1_3mar3"]
 [ext_resource type="SpriteFrames" uid="uid://bemxfi0aniywh" path="res://npc/npc_animations.tres" id="1_tmrd1"]
@@ -13,22 +13,6 @@ radius = 16.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0rjfp"]
 radius = 42.0476
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k5jn1"]
-content_margin_left = 20.0
-content_margin_top = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="Theme" id="Theme_l35vt"]
-default_font = ExtResource("2_qkog4")
-RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
-RichTextLabel/font_sizes/normal_font_size = 24
-RichTextLabel/styles/normal = SubResource("StyleBoxFlat_k5jn1")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tgx81"]
 atlas = ExtResource("4_a83n0")
@@ -101,6 +85,24 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k5jn1"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="Theme" id="Theme_l35vt"]
+default_font = ExtResource("2_qkog4")
+RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
+RichTextLabel/font_sizes/normal_font_size = 24
+RichTextLabel/styles/normal = SubResource("StyleBoxFlat_k5jn1")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cq2tr"]
+
 [node name="NPC" type="CharacterBody2D"]
 script = ExtResource("1_3mar3")
 
@@ -146,42 +148,41 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = ExtResource("3_s0acv")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Dialogue/Panel"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -337.0
-offset_top = -51.0
-offset_right = 372.0
-offset_bottom = 51.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("Theme_l35vt")
-text = "Hello, player. I sure you know what to do. DODGE THEE ICE!"
-
-[node name="StartButton" type="Button" parent="CanvasLayer/Dialogue/Panel"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -161.0
-offset_top = -21.5
-offset_right = -36.0
-offset_bottom = 21.5
-grow_horizontal = 0
-grow_vertical = 2
-theme = ExtResource("3_dg1wn")
-text = "Start"
-
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="CanvasLayer/Dialogue/Panel"]
 unique_name_in_owner = true
-position = Vector2(131, 29)
+position = Vector2(125, 29)
 scale = Vector2(2.63542, 2.63542)
 sprite_frames = SubResource("SpriteFrames_h0hfi")
 frame_progress = 0.0928875
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Dialogue/Panel"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 209.0
+offset_top = -131.0
+offset_right = -26.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Dialogue/Panel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_l35vt")
+text = "Hello, player. I sure you know what to do. DODGE THEE ICE!"
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/Dialogue/Panel/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 25
+theme_override_styles/separator = SubResource("StyleBoxEmpty_cq2tr")
+
+[node name="StartButton" type="Button" parent="CanvasLayer/Dialogue/Panel/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_dg1wn")
+text = "Start"

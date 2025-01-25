@@ -1,13 +1,24 @@
-[gd_scene load_steps=6 format=3 uid="uid://cckpmj84evlq2"]
+[gd_scene load_steps=8 format=3 uid="uid://cckpmj84evlq2"]
 
 [ext_resource type="Script" path="res://ui/start_menu.gd" id="1_vrg4l"]
 [ext_resource type="FontFile" uid="uid://dq6wu3ghxa383" path="res://pixel_fonts/elv-pixels-01.otf" id="2_mjgoh"]
 [ext_resource type="FontFile" uid="uid://df5ob1sloqfes" path="res://pixel_fonts/elv-pixels-02.otf" id="3_273bw"]
+[ext_resource type="Theme" uid="uid://dhuakcuqghjsb" path="res://ui/ui_button.tres" id="4_m4e8p"]
 [ext_resource type="AudioStream" uid="uid://cuj7gn8f2x0xy" path="res://music/OST 1 - Clear Waters (Loopable).ogg" id="4_xyd14"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_72s5i"]
 font = ExtResource("2_mjgoh")
 font_size = 64
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u8dc7"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.407389, 0.637105, 0.735884, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [node name="StartMenu" type="Control"]
 layout_mode = 3
@@ -53,15 +64,35 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -79.0
-offset_top = 27.0
-offset_right = 75.0
-offset_bottom = 91.0
+offset_left = -87.0
+offset_top = 26.0
+offset_right = 87.0
+offset_bottom = 92.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_273bw")
 theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxFlat_u8dc7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_u8dc7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u8dc7")
+theme_override_styles/normal = SubResource("StyleBoxFlat_u8dc7")
 text = "Start"
+
+[node name="OptionButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = 103.0
+offset_right = 77.0
+offset_bottom = 162.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_m4e8p")
+text = "Options"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true

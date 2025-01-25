@@ -16,6 +16,7 @@ y_sort_enabled = true
 position = Vector2(0, -35)
 sprite_frames = ExtResource("1_w01pv")
 animation = &"run"
+frame_progress = 0.338155
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -11)
@@ -26,3 +27,5 @@ position = Vector2(422, 0)
 
 [node name="snow_particle_effect" parent="Camera2D" instance=ExtResource("3_4aomf")]
 position = Vector2(10, -374)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
