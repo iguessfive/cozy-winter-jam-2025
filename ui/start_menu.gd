@@ -8,4 +8,6 @@ func _ready() -> void:
 	audio_stream_player.play(9.0)
 	
 func _on_start_button_pressed():
-	get_tree().change_scene_to_file("res://game/dodge_level.tscn")
+	get_tree().change_scene_to_file("res://game/rest_level.tscn")
+	
+	

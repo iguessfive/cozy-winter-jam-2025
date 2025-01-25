@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://okgd4ssoagag"]
 
 [ext_resource type="FontFile" uid="uid://df5ob1sloqfes" path="res://pixel_fonts/elv-pixels-02.otf" id="1_atuh1"]
-[ext_resource type="StyleBox" uid="uid://bdosorwe62u52" path="res://ui/panal_stylebox.tres" id="1_faaun"]
+[ext_resource type="StyleBox" uid="uid://bdosorwe62u52" path="res://ui/panel_stylebox.tres" id="1_faaun"]
 [ext_resource type="Theme" uid="uid://dhuakcuqghjsb" path="res://ui/ui_button.tres" id="2_srdf2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_hdiyl"]
