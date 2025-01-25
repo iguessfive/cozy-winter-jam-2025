@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://bpya1lquftwi1"]
+
+[ext_resource type="Texture2D" uid="uid://dlwq2jkdqta8g" path="res://player/snow_particle.png" id="1_0u7xr"]
+
+[sub_resource type="Curve" id="Curve_hqxym"]
+min_value = -100.0
+max_value = 0.0
+_data = [Vector2(0, 0), 0.0, -150.0, 0, 1, Vector2(1, -150), -150.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_foeua"]
+curve_x = SubResource("Curve_hqxym")
+
+[sub_resource type="Curve" id="Curve_0cube"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 1, Vector2(1, 0), -1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_necj1"]
+curve = SubResource("Curve_0cube")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_o5is6"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(600, 1, 1)
+directional_velocity_min = 1.0
+directional_velocity_max = 1.0
+directional_velocity_curve = SubResource("CurveXYZTexture_foeua")
+gravity = Vector3(0, 10, 0)
+scale_min = 0.5
+scale_max = 0.8
+scale_curve = SubResource("CurveTexture_necj1")
+
+[node name="snow_particle_effect" type="GPUParticles2D"]
+emitting = false
+amount = 250
+process_material = SubResource("ParticleProcessMaterial_o5is6")
+texture = ExtResource("1_0u7xr")
+lifetime = 30.0
+preprocess = 120.0

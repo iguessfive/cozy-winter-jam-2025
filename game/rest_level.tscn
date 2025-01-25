@@ -1,0 +1,65 @@
+[gd_scene load_steps=13 format=4 uid="uid://cc5vhhhvgw0u2"]
+
+[ext_resource type="Script" path="res://game/rest_level.gd" id="1_cwb6q"]
+[ext_resource type="PackedScene" uid="uid://dx360pe6ajpuh" path="res://levels/level_layout.tscn" id="1_lgkvq"]
+[ext_resource type="PackedScene" uid="uid://dy8waum27vrhk" path="res://player/player.tscn" id="2_if4q0"]
+[ext_resource type="PackedScene" uid="uid://7lt3d1x0q8kq" path="res://npc/npc.tscn" id="3_u02v1"]
+[ext_resource type="Script" path="res://zones/safe_zone.gd" id="4_73qxu"]
+[ext_resource type="Script" path="res://zones/finish_zone.gd" id="5_j58n7"]
+[ext_resource type="Texture2D" uid="uid://d2pc6xs3p1lb6" path="res://levels/invisible_wall.png" id="6_7sha3"]
+[ext_resource type="AudioStream" uid="uid://cuj7gn8f2x0xy" path="res://music/OST 1 - Clear Waters (Loopable).ogg" id="8_28dck"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0okr5"]
+size = Vector2(45.5, 709.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_se3mg"]
+size = Vector2(45, 699)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pcil3"]
+texture = ExtResource("6_7sha3")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_f4n3l"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_pcil3")
+
+[node name="RestLevel" type="Node2D"]
+script = ExtResource("1_cwb6q")
+
+[node name="LevelLayout" parent="." instance=ExtResource("1_lgkvq")]
+
+[node name="Player" parent="." instance=ExtResource("2_if4q0")]
+unique_name_in_owner = true
+y_sort_enabled = true
+position = Vector2(-45, 287)
+
+[node name="NPC" parent="." instance=ExtResource("3_u02v1")]
+y_sort_enabled = true
+position = Vector2(-39, 59)
+
+[node name="SafeZone" type="Area2D" parent="."]
+position = Vector2(-30, 301)
+script = ExtResource("4_73qxu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeZone"]
+position = Vector2(39.75, 5)
+shape = SubResource("RectangleShape2D_0okr5")
+
+[node name="FinishZone" type="Area2D" parent="."]
+position = Vector2(1417, 301)
+script = ExtResource("5_j58n7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinishZone"]
+position = Vector2(-17.5, 19)
+shape = SubResource("RectangleShape2D_se3mg")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+visible = false
+tile_map_data = PackedByteArray("AAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAACAAwAAAAAAAAAAAACAA0AAAAAAAAAAAACAA4AAAAAAAAAAAACAA8AAAAAAAAAAAACABAAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAADAAwAAAAAAAAAAAADAA0AAAAAAAAAAAADAA4AAAAAAAAAAAADAA8AAAAAAAAAAAADABAAAAAAAAAAAAACABEAAAAAAAAAAAACABIAAAAAAAAAAAACABMAAAAAAAAAAAACABQAAAAAAAAAAAACABUAAAAAAAAAAAACABYAAAAAAAAAAAACABcAAAAAAAAAAAACABgAAAAAAAAAAAACABkAAAAAAAAAAAACABoAAAAAAAAAAAACABsAAAAAAAAAAAACABwAAAAAAAAAAAACAB0AAAAAAAAAAAACAB4AAAAAAAAAAAACAB8AAAAAAAAAAAACACAAAAAAAAAAAAACACEAAAAAAAAAAAACACIAAAAAAAAAAAACACMAAAAAAAAAAAADABEAAAAAAAAAAAADABIAAAAAAAAAAAADABMAAAAAAAAAAAADABQAAAAAAAAAAAADABUAAAAAAAAAAAADABYAAAAAAAAAAAADABcAAAAAAAAAAAADABgAAAAAAAAAAAADABkAAAAAAAAAAAADABoAAAAAAAAAAAADABsAAAAAAAAAAAADABwAAAAAAAAAAAADAB0AAAAAAAAAAAADAB4AAAAAAAAAAAADAB8AAAAAAAAAAAADACAAAAAAAAAAAAADACEAAAAAAAAAAAADACIAAAAAAAAAAAADACMAAAAAAAAAAAACACQAAAAAAAAAAAACACUAAAAAAAAAAAACACYAAAAAAAAAAAACACcAAAAAAAAAAAACACgAAAAAAAAAAAACACkAAAAAAAAAAAACACoAAAAAAAAAAAACACsAAAAAAAAAAAADACQAAAAAAAAAAAADACUAAAAAAAAAAAADACYAAAAAAAAAAAADACcAAAAAAAAAAAADACgAAAAAAAAAAAADACkAAAAAAAAAAAADACoAAAAAAAAAAAADACsAAAAAAAAAAAACAP3/AAAAAAAAAAACAP7/AAAAAAAAAAACAP//AAAAAAAAAAADAP3/AAAAAAAAAAADAP7/AAAAAAAAAAADAP//AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_f4n3l")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("8_28dck")
+bus = &"Music"

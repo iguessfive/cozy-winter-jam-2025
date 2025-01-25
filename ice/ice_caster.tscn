@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bay1e4xb66exd"]
+
+[ext_resource type="Script" path="res://ice/ice_caster.gd" id="1_2hvxx"]
+[ext_resource type="PackedScene" uid="uid://1gigm0qhn8yi" path="res://ice/ice_shard.tscn" id="2_yqfd6"]
+
+[node name="IceCaster" type="Node2D"]
+position = Vector2(373, 300)
+script = ExtResource("1_2hvxx")
+ice_spell = ExtResource("2_yqfd6")
+
+[node name="Timer" type="Timer" parent="."]
+unique_name_in_owner = true
+autostart = true

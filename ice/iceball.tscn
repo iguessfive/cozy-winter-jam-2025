@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bkhmgv4h8trvl"]
+
+[ext_resource type="Script" path="res://ice/iceball.gd" id="1_5230v"]
+[ext_resource type="SpriteFrames" uid="uid://b53mhnjba3yvr" path="res://ice/iceball_animations.tres" id="1_hiskg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_klerd"]
+radius = 17.1172
+
+[node name="Iceball" type="CharacterBody2D"]
+position = Vector2(534, 305)
+script = ExtResource("1_5230v")
+
+[node name="IceballAnimation" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("1_hiskg")
+animation = &"shoot"
+frame_progress = 0.38009
+
+[node name="HitBox" type="Area2D" parent="."]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(-1, -1)
+shape = SubResource("CircleShape2D_klerd")

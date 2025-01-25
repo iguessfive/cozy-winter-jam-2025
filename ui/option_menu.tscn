@@ -1,0 +1,94 @@
+[gd_scene load_steps=7 format=3 uid="uid://d3lat78k4uv00"]
+
+[ext_resource type="FontFile" uid="uid://df5ob1sloqfes" path="res://pixel_fonts/elv-pixels-02.otf" id="1_4j27l"]
+[ext_resource type="StyleBox" uid="uid://bdosorwe62u52" path="res://ui/panal_stylebox.tres" id="1_ynahp"]
+[ext_resource type="Theme" uid="uid://dhuakcuqghjsb" path="res://ui/ui_button.tres" id="2_h5d5m"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5p8wy"]
+font = ExtResource("1_4j27l")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_dmkel"]
+font = ExtResource("1_4j27l")
+font_size = 24
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dq5mh"]
+
+[node name="OptionMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -216.5
+offset_top = -127.0
+offset_right = 216.5
+offset_bottom = 127.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("1_ynahp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 26.0
+offset_right = 388.0
+offset_bottom = 221.0
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Options"
+label_settings = SubResource("LabelSettings_5p8wy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Music"
+label_settings = SubResource("LabelSettings_dmkel")
+
+[node name="HSlider" type="HSlider" parent="Panel/VBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="HSeparator" type="HSeparator" parent="Panel/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 4
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dq5mh")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "VFX"
+label_settings = SubResource("LabelSettings_dmkel")
+
+[node name="HSlider" type="HSlider" parent="Panel/VBoxContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Button" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_h5d5m")
+theme_override_font_sizes/font_size = 20
+text = "Back"

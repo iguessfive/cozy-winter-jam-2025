@@ -1,0 +1,87 @@
+[gd_scene load_steps=11 format=3 uid="uid://6gxt4i68r4x3"]
+
+[ext_resource type="PackedScene" uid="uid://dx360pe6ajpuh" path="res://levels/level_layout.tscn" id="1_6f1mf"]
+[ext_resource type="PackedScene" uid="uid://dy8waum27vrhk" path="res://player/player.tscn" id="2_4ia5q"]
+[ext_resource type="PackedScene" uid="uid://7lt3d1x0q8kq" path="res://npc/npc.tscn" id="3_hxsqa"]
+[ext_resource type="Script" path="res://zones/safe_zone.gd" id="4_kc23u"]
+[ext_resource type="Script" path="res://zones/finish_zone.gd" id="5_abc78"]
+[ext_resource type="PackedScene" uid="uid://bay1e4xb66exd" path="res://ice/ice_caster.tscn" id="6_lrtbf"]
+[ext_resource type="PackedScene" uid="uid://bkhmgv4h8trvl" path="res://ice/iceball.tscn" id="7_s2htk"]
+[ext_resource type="AudioStream" uid="uid://kkt7kkjsdhre" path="res://music/OST 2 - End of the Road (Loopable).ogg" id="8_yc338"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0okr5"]
+size = Vector2(45.5, 709.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_se3mg"]
+size = Vector2(45, 699)
+
+[node name="DodgeLevel" type="Node2D"]
+
+[node name="LevelLayout" parent="." instance=ExtResource("1_6f1mf")]
+
+[node name="Player" parent="." instance=ExtResource("2_4ia5q")]
+y_sort_enabled = true
+position = Vector2(-41, 324)
+
+[node name="NPC" parent="." instance=ExtResource("3_hxsqa")]
+y_sort_enabled = true
+position = Vector2(-39, 59)
+
+[node name="SafeZone" type="Area2D" parent="."]
+position = Vector2(-30, 301)
+script = ExtResource("4_kc23u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeZone"]
+position = Vector2(39.75, 5)
+shape = SubResource("RectangleShape2D_0okr5")
+
+[node name="FinishZone" type="Area2D" parent="."]
+position = Vector2(1417, 301)
+script = ExtResource("5_abc78")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinishZone"]
+position = Vector2(-17.5, 19)
+shape = SubResource("RectangleShape2D_se3mg")
+
+[node name="IceShards" type="Node" parent="."]
+
+[node name="IceCaster" parent="IceShards" instance=ExtResource("6_lrtbf")]
+position = Vector2(248, 286)
+max_ice_spell = 10
+
+[node name="IceCaster2" parent="IceShards" instance=ExtResource("6_lrtbf")]
+position = Vector2(468, 287)
+max_ice_spell = 10
+
+[node name="IceCaster3" parent="IceShards" instance=ExtResource("6_lrtbf")]
+position = Vector2(660, 284)
+max_ice_spell = 10
+
+[node name="IceCaster4" parent="IceShards" instance=ExtResource("6_lrtbf")]
+position = Vector2(843, 288)
+max_ice_spell = 10
+
+[node name="IceCaster5" parent="IceShards" instance=ExtResource("6_lrtbf")]
+position = Vector2(1017, 288)
+max_ice_spell = 10
+
+[node name="IceCaster6" parent="IceShards" instance=ExtResource("6_lrtbf")]
+position = Vector2(1210, 298)
+max_ice_spell = 10
+
+[node name="Iceballs" type="Node" parent="."]
+
+[node name="IceCaster" parent="Iceballs" instance=ExtResource("6_lrtbf")]
+position = Vector2(1726, 257)
+ice_spell = ExtResource("7_s2htk")
+max_ice_spell = 20
+
+[node name="IceCaster2" parent="Iceballs" instance=ExtResource("6_lrtbf")]
+position = Vector2(1726, 257)
+ice_spell = ExtResource("7_s2htk")
+max_ice_spell = 20
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_yc338")
+autoplay = true
+bus = &"Music"

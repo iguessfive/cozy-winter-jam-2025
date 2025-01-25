@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://kkt7kkjsdhre"
+path="res://.godot/imported/OST 2 - End of the Road (Loopable).ogg-54aada4ba44a6496a26bef01547cec76.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/OST 2 - End of the Road (Loopable).ogg"
+dest_files=["res://.godot/imported/OST 2 - End of the Road (Loopable).ogg-54aada4ba44a6496a26bef01547cec76.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

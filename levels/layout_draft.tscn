@@ -1,0 +1,100 @@
+[gd_scene load_steps=9 format=3 uid="uid://dl5l0tjjxub7r"]
+
+[ext_resource type="Texture2D" uid="uid://rt6c2un71cqd" path="res://icon.svg" id="1_nisa4"]
+[ext_resource type="PackedScene" uid="uid://dy8waum27vrhk" path="res://player/player.tscn" id="2_16yvs"]
+[ext_resource type="PackedScene" uid="uid://bay1e4xb66exd" path="res://ice/ice_caster.tscn" id="5_idlwu"]
+[ext_resource type="Script" path="res://zones/finish_zone.gd" id="6_tqml4"]
+[ext_resource type="Script" path="res://zones/safe_zone.gd" id="7_poqvs"]
+[ext_resource type="PackedScene" uid="uid://bkhmgv4h8trvl" path="res://ice/iceball.tscn" id="8_lpdlx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fkfru"]
+size = Vector2(89, 590)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m6hur"]
+size = Vector2(122, 587)
+
+[node name="LandScaping" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("2_16yvs")]
+position = Vector2(72, 322)
+
+[node name="Scafolds" type="Node2D" parent="."]
+
+[node name="Icon" type="Sprite2D" parent="Scafolds"]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(1424, 327)
+rotation = -1.5694
+scale = Vector2(4.98687, 0.333086)
+texture = ExtResource("1_nisa4")
+
+[node name="Icon2" type="Sprite2D" parent="Scafolds"]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(-27, 325)
+scale = Vector2(0.25, 5.03125)
+texture = ExtResource("1_nisa4")
+
+[node name="Icon3" type="Sprite2D" parent="Scafolds"]
+position = Vector2(717, 18.5)
+scale = Vector2(10.6406, 0.257812)
+texture = ExtResource("1_nisa4")
+
+[node name="Icon4" type="Sprite2D" parent="Scafolds"]
+position = Vector2(716.25, 634)
+scale = Vector2(10.8086, 0.15625)
+texture = ExtResource("1_nisa4")
+
+[node name="Icon5" type="Sprite2D" parent="Scafolds"]
+position = Vector2(1206, 449)
+rotation = 0.0061166
+scale = Vector2(0.314901, 0.313332)
+texture = ExtResource("1_nisa4")
+
+[node name="Icon6" type="Sprite2D" parent="Scafolds"]
+position = Vector2(1206, 168)
+rotation = 1.5821
+scale = Vector2(0.295688, 0.316359)
+texture = ExtResource("1_nisa4")
+
+[node name="Icon7" type="Sprite2D" parent="Scafolds"]
+position = Vector2(85, 286)
+scale = Vector2(0.31543, 0.328125)
+texture = ExtResource("1_nisa4")
+
+[node name="Icon8" type="Sprite2D" parent="Scafolds"]
+self_modulate = Color(1, 1, 1, 0.32549)
+position = Vector2(1303, 325)
+scale = Vector2(0.0976567, 5.02148)
+texture = ExtResource("1_nisa4")
+
+[node name="Icon9" type="Sprite2D" parent="Scafolds"]
+position = Vector2(134, 318)
+scale = Vector2(0.148438, 4.93359)
+texture = ExtResource("1_nisa4")
+
+[node name="Icon10" type="Sprite2D" parent="Scafolds"]
+position = Vector2(551.5, 48.625)
+scale = Vector2(3.11719, 0.224609)
+texture = ExtResource("1_nisa4")
+
+[node name="IceballCaster" parent="." instance=ExtResource("5_idlwu")]
+
+[node name="FinishZone" type="Area2D" parent="."]
+position = Vector2(1334, 114)
+script = ExtResource("6_tqml4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinishZone"]
+position = Vector2(19.5, 216)
+shape = SubResource("RectangleShape2D_fkfru")
+
+[node name="SafeZone" type="Area2D" parent="."]
+position = Vector2(72, 322)
+script = ExtResource("7_poqvs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeZone"]
+position = Vector2(-10, 6.5)
+shape = SubResource("RectangleShape2D_m6hur")
+
+[node name="Iceball" parent="." instance=ExtResource("8_lpdlx")]
+position = Vector2(386, 339)

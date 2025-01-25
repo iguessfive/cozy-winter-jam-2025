@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://ce83cc6vm7jin"]
+
+[ext_resource type="Script" path="res://game/npc_path.gd" id="1_q01jn"]
+
+[node name="NPCPath" type="Node2D" node_paths=PackedStringArray("npc")]
+script = ExtResource("1_q01jn")
+npc = NodePath("")
+
+[node name="StartPositon" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-39, 378)
+
+[node name="EndPosition" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(1434, 407)

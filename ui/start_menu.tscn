@@ -1,0 +1,70 @@
+[gd_scene load_steps=6 format=3 uid="uid://cckpmj84evlq2"]
+
+[ext_resource type="Script" path="res://ui/start_menu.gd" id="1_vrg4l"]
+[ext_resource type="FontFile" uid="uid://dq6wu3ghxa383" path="res://pixel_fonts/elv-pixels-01.otf" id="2_mjgoh"]
+[ext_resource type="FontFile" uid="uid://df5ob1sloqfes" path="res://pixel_fonts/elv-pixels-02.otf" id="3_273bw"]
+[ext_resource type="AudioStream" uid="uid://cuj7gn8f2x0xy" path="res://music/OST 1 - Clear Waters (Loopable).ogg" id="4_xyd14"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_72s5i"]
+font = ExtResource("2_mjgoh")
+font_size = 64
+
+[node name="StartMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vrg4l")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -355.0
+offset_top = -88.0
+offset_right = 292.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.140055
+text = "Dodge Thee Ice"
+label_settings = SubResource("LabelSettings_72s5i")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.0
+offset_top = 27.0
+offset_right = 75.0
+offset_bottom = 91.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_273bw")
+theme_override_font_sizes/font_size = 32
+text = "Start"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_xyd14")
+bus = &"Music"
+parameters/looping = true
