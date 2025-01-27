@@ -1,0 +1,110 @@
+[gd_scene load_steps=11 format=3 uid="uid://bg257hftjnpb0"]
+
+[ext_resource type="Theme" uid="uid://dhuakcuqghjsb" path="res://ui/ui_button.tres" id="1_jrqo1"]
+[ext_resource type="Script" path="res://ui/end_menu.gd" id="1_u5n6t"]
+[ext_resource type="FontFile" uid="uid://df5ob1sloqfes" path="res://pixel_fonts/elv-pixels-02.otf" id="2_mpdd8"]
+[ext_resource type="AudioStream" uid="uid://cuj7gn8f2x0xy" path="res://music/OST 1 - Clear Waters (Loopable).ogg" id="4_txs2j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ojj5p"]
+bg_color = Color(0.344365, 0.698468, 0.75794, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sak7j"]
+content_margin_top = 20.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_j6y5l"]
+font = ExtResource("2_mpdd8")
+font_size = 42
+
+[sub_resource type="LabelSettings" id="LabelSettings_0dmgw"]
+font = ExtResource("2_mpdd8")
+font_size = 32
+outline_size = 20
+outline_color = Color(2.21401e-06, 0.476297, 0.491929, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jgklv"]
+content_margin_left = 50.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vyhgm"]
+
+[node name="EndMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u5n6t")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ojj5p")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="ThanksLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_sak7j")
+text = "Thank you for playing."
+label_settings = SubResource("LabelSettings_j6y5l")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameNameLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "DODGE THEE ICE
+"
+label_settings = SubResource("LabelSettings_0dmgw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndGameLabel" type="RichTextLabel" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 350)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/normal_font = ExtResource("2_mpdd8")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jgklv")
+text = "Made For The Cozy Winter Jam 2025
+
+Credits
+
+Visuals: EVL Games
+Music: pegonthetrack
+Engine: Godot Engine
+Developed by iguessfive
+
+If you want to play again. Then rewind time, back to the start. To begin the journey again. "
+
+[node name="RewindButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 10
+mouse_filter = 1
+theme = ExtResource("1_jrqo1")
+text = "Rewind"
+
+[node name="HSeparator" type="HSeparator" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+theme_override_styles/separator = SubResource("StyleBoxEmpty_vyhgm")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_txs2j")
+autoplay = true
+
+[node name="Background" type="CanvasLayer" parent="."]

@@ -1,0 +1,15 @@
+[gd_resource type="AudioStreamPlaylist" load_steps=5 format=3 uid="uid://00lclr2anxs6"]
+
+[ext_resource type="AudioStream" uid="uid://di7hm6ushchvq" path="res://player/sfx/Snow Footsteps 1.ogg" id="1_4wg4x"]
+[ext_resource type="AudioStream" uid="uid://cb2te8njfkjqk" path="res://player/sfx/Snow Footsteps 2.ogg" id="2_blame"]
+[ext_resource type="AudioStream" uid="uid://clbx4k6e3fbm4" path="res://player/sfx/Snow Footsteps 3.ogg" id="3_ybsrb"]
+[ext_resource type="AudioStream" uid="uid://dsx14ih8ym61x" path="res://player/sfx/Snow Footsteps 4.ogg" id="4_4d23i"]
+
+[resource]
+shuffle = true
+fade_time = 0.2
+stream_count = 4
+stream_0 = ExtResource("1_4wg4x")
+stream_1 = ExtResource("2_blame")
+stream_2 = ExtResource("3_ybsrb")
+stream_3 = ExtResource("4_4d23i")

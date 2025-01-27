@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://d3lat78k4uv00"]
+[gd_scene load_steps=8 format=3 uid="uid://d3lat78k4uv00"]
 
 [ext_resource type="FontFile" uid="uid://df5ob1sloqfes" path="res://pixel_fonts/elv-pixels-02.otf" id="1_4j27l"]
+[ext_resource type="Script" path="res://ui/option_menu.gd" id="1_vmeid"]
 [ext_resource type="StyleBox" uid="uid://bdosorwe62u52" path="res://ui/panel_stylebox.tres" id="1_ynahp"]
 [ext_resource type="Theme" uid="uid://dhuakcuqghjsb" path="res://ui/ui_button.tres" id="2_h5d5m"]
 
@@ -15,12 +16,14 @@ font_size = 24
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dq5mh"]
 
 [node name="OptionMenu" type="Control"]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_vmeid")
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1
@@ -63,10 +66,14 @@ size_flags_horizontal = 3
 text = "Music"
 label_settings = SubResource("LabelSettings_dmkel")
 
-[node name="HSlider" type="HSlider" parent="Panel/VBoxContainer/VBoxContainer/HBoxContainer"]
+[node name="MusicHSlider" type="HSlider" parent="Panel/VBoxContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 1.0
 
 [node name="HSeparator" type="HSeparator" parent="Panel/VBoxContainer/VBoxContainer"]
 layout_mode = 2
@@ -82,13 +89,19 @@ size_flags_horizontal = 3
 text = "SFX"
 label_settings = SubResource("LabelSettings_dmkel")
 
-[node name="HSlider" type="HSlider" parent="Panel/VBoxContainer/VBoxContainer/HBoxContainer2"]
+[node name="SFXHSlider" type="HSlider" parent="Panel/VBoxContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 1.0
 
-[node name="Button" type="Button" parent="Panel/VBoxContainer"]
+[node name="ReturnButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_h5d5m")
 theme_override_font_sizes/font_size = 20
-text = "Back"
+text = "Return
+"

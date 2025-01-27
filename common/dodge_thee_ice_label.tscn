@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://csdk2qnivag2c"]
+
+[ext_resource type="FontFile" uid="uid://dq6wu3ghxa383" path="res://pixel_fonts/elv-pixels-01.otf" id="1_0u51j"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_72s5i"]
+font = ExtResource("1_0u51j")
+font_size = 96
+outline_size = 20
+outline_color = Color(0.167021, 0.328353, 0.386407, 1)
+
+[node name="Label" type="Label"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 85.0
+offset_top = 239.0
+offset_right = -97.0
+offset_bottom = -269.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.140055
+text = "Dodge Thee Ice"
+label_settings = SubResource("LabelSettings_72s5i")
+horizontal_alignment = 1
+vertical_alignment = 1

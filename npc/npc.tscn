@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://7lt3d1x0q8kq"]
+[gd_scene load_steps=24 format=3 uid="uid://7lt3d1x0q8kq"]
 
 [ext_resource type="Script" path="res://npc/npc.gd" id="1_3mar3"]
 [ext_resource type="SpriteFrames" uid="uid://bemxfi0aniywh" path="res://npc/npc_animations.tres" id="1_tmrd1"]
@@ -7,6 +7,7 @@
 [ext_resource type="Theme" uid="uid://dhuakcuqghjsb" path="res://ui/ui_button.tres" id="3_dg1wn"]
 [ext_resource type="StyleBox" uid="uid://bdosorwe62u52" path="res://ui/panel_stylebox.tres" id="3_s0acv"]
 [ext_resource type="Texture2D" uid="uid://b4vn1kxt50331" path="res://npc/Hero_06.png" id="4_a83n0"]
+[ext_resource type="AudioStream" uid="uid://bex4dk7apiutd" path="res://ui/UI2_Accept_1.ogg" id="8_hqbq6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_auljx"]
 radius = 16.0
@@ -168,7 +169,8 @@ offset_bottom = -31.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Dialogue/Panel/HBoxContainer"]
+[node name="NPCDialogueBox" type="RichTextLabel" parent="CanvasLayer/Dialogue/Panel/HBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme = SubResource("Theme_l35vt")
@@ -186,3 +188,9 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("3_dg1wn")
 text = "Start"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Dialogue"]
+unique_name_in_owner = true
+stream = ExtResource("8_hqbq6")
+volume_db = -10.0
+bus = &"SFX"

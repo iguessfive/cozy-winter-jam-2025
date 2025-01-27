@@ -1,4 +1,4 @@
-class_name IceballCaster extends Node2D
+class_name IceCaster extends Node2D
 
 @export var ice_spell: PackedScene
 @export var spawn_time := 0.5
@@ -20,7 +20,7 @@ func _on_timer_timeout():
 		var ice_spell_instance = ice_spell.instantiate()
 		add_child(ice_spell_instance)
 		var random_x_position = randf_range(-50, 50)
-		var random_y_position = randf_range(-300, 350)
+		var random_y_position = randf_range(-300, 360)
 		var cast_position = Vector2(random_x_position, random_y_position)
 		ice_spell_instance.position = cast_position
 		current_number_ice_spell += 1

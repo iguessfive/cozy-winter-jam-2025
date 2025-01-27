@@ -1,14 +1,21 @@
-[gd_scene load_steps=8 format=3 uid="uid://cckpmj84evlq2"]
+[gd_scene load_steps=11 format=3 uid="uid://cckpmj84evlq2"]
 
 [ext_resource type="Script" path="res://ui/start_menu.gd" id="1_vrg4l"]
-[ext_resource type="FontFile" uid="uid://dq6wu3ghxa383" path="res://pixel_fonts/elv-pixels-01.otf" id="2_mjgoh"]
+[ext_resource type="FontFile" uid="uid://dq6wu3ghxa383" path="res://pixel_fonts/elv-pixels-01.otf" id="2_b3mns"]
 [ext_resource type="FontFile" uid="uid://df5ob1sloqfes" path="res://pixel_fonts/elv-pixels-02.otf" id="3_273bw"]
 [ext_resource type="Theme" uid="uid://dhuakcuqghjsb" path="res://ui/ui_button.tres" id="4_m4e8p"]
 [ext_resource type="AudioStream" uid="uid://cuj7gn8f2x0xy" path="res://music/OST 1 - Clear Waters (Loopable).ogg" id="4_xyd14"]
+[ext_resource type="PackedScene" uid="uid://d3lat78k4uv00" path="res://ui/option_menu.tscn" id="6_t1m3b"]
+[ext_resource type="AudioStream" uid="uid://bex4dk7apiutd" path="res://ui/UI2_Accept_1.ogg" id="7_ghryk"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_72s5i"]
-font = ExtResource("2_mjgoh")
-font_size = 64
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mto28"]
+bg_color = Color(0.111184, 0.413982, 0.524696, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tp41e"]
+font = ExtResource("2_b3mns")
+font_size = 78
+outline_size = 20
+outline_color = Color(0.167021, 0.328353, 0.386407, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u8dc7"]
 content_margin_left = 5.0
@@ -36,27 +43,28 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mto28")
 
-[node name="Label" type="Label" parent="."]
+[node name="TitleLabel" type="Label" parent="Panel"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -355.0
-offset_top = -88.0
-offset_right = 292.0
-offset_bottom = 6.0
+offset_left = -485.0
+offset_top = -98.0
+offset_right = 485.0
+offset_bottom = 42.0
 grow_horizontal = 2
 grow_vertical = 2
 rotation = -0.140055
 text = "Dodge Thee Ice"
-label_settings = SubResource("LabelSettings_72s5i")
+label_settings = SubResource("LabelSettings_tp41e")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StartButton" type="Button" parent="."]
+[node name="StartButton" type="Button" parent="Panel"]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -64,10 +72,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -87.0
-offset_top = 26.0
-offset_right = 87.0
-offset_bottom = 92.0
+offset_left = -75.5
+offset_top = 15.0
+offset_right = 75.5
+offset_bottom = 81.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_273bw")
@@ -78,17 +86,18 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_u8dc7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_u8dc7")
 text = "Start"
 
-[node name="OptionButton" type="Button" parent="."]
+[node name="OptionButton" type="Button" parent="Panel"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -80.0
-offset_top = 103.0
-offset_right = 77.0
-offset_bottom = 162.0
+offset_left = -72.0
+offset_top = 91.0
+offset_right = 72.0
+offset_bottom = 133.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("4_m4e8p")
@@ -99,3 +108,12 @@ unique_name_in_owner = true
 stream = ExtResource("4_xyd14")
 bus = &"Music"
 parameters/looping = true
+
+[node name="OptionMenu" parent="." instance=ExtResource("6_t1m3b")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="UIStartButtonSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_ghryk")
+bus = &"SFX"

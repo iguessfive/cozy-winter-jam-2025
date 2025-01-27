@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://cc5vhhhvgw0u2"]
+[gd_scene load_steps=14 format=4 uid="uid://cc5vhhhvgw0u2"]
 
 [ext_resource type="Script" path="res://game/rest_level.gd" id="1_cwb6q"]
 [ext_resource type="PackedScene" uid="uid://dx360pe6ajpuh" path="res://levels/level_layout.tscn" id="1_lgkvq"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://zones/finish_zone.gd" id="5_j58n7"]
 [ext_resource type="Texture2D" uid="uid://d2pc6xs3p1lb6" path="res://levels/invisible_wall.png" id="6_7sha3"]
 [ext_resource type="AudioStream" uid="uid://cuj7gn8f2x0xy" path="res://music/OST 1 - Clear Waters (Loopable).ogg" id="8_28dck"]
+[ext_resource type="PackedScene" uid="uid://4wojr4k2d480" path="res://ui/menu_manager.tscn" id="9_eg24q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0okr5"]
 size = Vector2(45.5, 709.5)
@@ -61,5 +62,11 @@ tile_set = SubResource("TileSet_f4n3l")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
+process_mode = 3
 stream = ExtResource("8_28dck")
+autoplay = true
 bus = &"Music"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MenuManager" parent="CanvasLayer" instance=ExtResource("9_eg24q")]

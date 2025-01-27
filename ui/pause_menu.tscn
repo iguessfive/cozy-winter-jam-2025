@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://okgd4ssoagag"]
+[gd_scene load_steps=6 format=3 uid="uid://okgd4ssoagag"]
 
 [ext_resource type="FontFile" uid="uid://df5ob1sloqfes" path="res://pixel_fonts/elv-pixels-02.otf" id="1_atuh1"]
 [ext_resource type="StyleBox" uid="uid://bdosorwe62u52" path="res://ui/panel_stylebox.tres" id="1_faaun"]
+[ext_resource type="Script" path="res://ui/pause_menu.gd" id="1_hx22q"]
 [ext_resource type="Theme" uid="uid://dhuakcuqghjsb" path="res://ui/ui_button.tres" id="2_srdf2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_hdiyl"]
@@ -9,12 +10,14 @@ font = ExtResource("1_atuh1")
 font_size = 48
 
 [node name="PauseMenu" type="Control"]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_hx22q")
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1
@@ -53,23 +56,37 @@ label_settings = SubResource("LabelSettings_hdiyl")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="Panel/VBoxContainer"]
+[node name="ResumeButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("2_srdf2")
 text = "Resume"
 
-[node name="Button2" type="Button" parent="Panel/VBoxContainer"]
+[node name="OptionButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("2_srdf2")
 text = "Options"
 
-[node name="Button3" type="Button" parent="Panel/VBoxContainer"]
+[node name="RestartButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 theme = ExtResource("2_srdf2")
 text = "Restart"
+
+[node name="ExitButton" type="Button" parent="Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme = ExtResource("2_srdf2")
+text = "Exit
+"
+
+[connection signal="pressed" from="Panel/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]

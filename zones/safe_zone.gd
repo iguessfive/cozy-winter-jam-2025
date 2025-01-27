@@ -6,6 +6,4 @@ func _process(_delta: float) -> void:
 		for area in area_list:
 			if area.owner is IceBall:
 				var body: IceBall = area.owner
-				body.iceball_animation.play("hit")
 				body.set_physics_process(false)
-				body.queue_free()

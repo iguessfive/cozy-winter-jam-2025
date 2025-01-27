@@ -18,7 +18,7 @@ size = Vector2(122, 587)
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("2_16yvs")]
-position = Vector2(72, 322)
+position = Vector2(55, 391)
 
 [node name="Scafolds" type="Node2D" parent="."]
 

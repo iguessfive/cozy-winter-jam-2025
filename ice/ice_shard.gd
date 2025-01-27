@@ -13,6 +13,8 @@ func _ready() -> void:
 	
 func _handle_hit(body):
 	if body is Player:
-		queue_free()
+		ice_shard_animation.play("hit")
 		var reset_position: Vector2 = Vector2(randf_range(-25, 25), randf_range(0, 600))
 		body.global_position = reset_position
+		await ice_shard_animation.animation_finished
+		queue_free()

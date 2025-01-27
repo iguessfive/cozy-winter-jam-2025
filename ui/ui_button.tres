@@ -1,6 +1,8 @@
-[gd_resource type="Theme" load_steps=3 format=3 uid="uid://dhuakcuqghjsb"]
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://dhuakcuqghjsb"]
 
 [ext_resource type="FontFile" uid="uid://df5ob1sloqfes" path="res://pixel_fonts/elv-pixels-02.otf" id="1_1fihu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bp5fu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_07bgm"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -8,9 +10,11 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 [resource]
 Button/colors/font_focus_color = Color(0.67451, 0.67451, 0.67451, 1)
 Button/colors/font_hover_color = Color(0.67451, 0.67451, 0.67451, 1)
+Button/colors/font_outline_color = Color(0.596078, 0.878431, 1, 1)
 Button/colors/font_pressed_color = Color(0.601223, 0.601223, 0.601223, 1)
 Button/font_sizes/font_size = 24
 Button/fonts/font = ExtResource("1_1fihu")
+Button/styles/disabled = SubResource("StyleBoxEmpty_bp5fu")
 Button/styles/focus = SubResource("StyleBoxFlat_07bgm")
 Button/styles/hover = SubResource("StyleBoxFlat_07bgm")
 Button/styles/normal = SubResource("StyleBoxFlat_07bgm")

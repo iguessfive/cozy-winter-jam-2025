@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://di7hm6ushchvq"
+path="res://.godot/imported/Snow Footsteps 1.ogg-c49826188893dd373372e97565d76923.oggvorbisstr"
+
+[deps]
+
+source_file="res://player/sfx/Snow Footsteps 1.ogg"
+dest_files=["res://.godot/imported/Snow Footsteps 1.ogg-c49826188893dd373372e97565d76923.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

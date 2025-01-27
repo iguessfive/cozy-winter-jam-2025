@@ -12,7 +12,7 @@ script = ExtResource("1_5wa02")
 [node name="IceShardAnimation" type="AnimatedSprite2D" parent="."]
 unique_name_in_owner = true
 sprite_frames = ExtResource("1_e0cv3")
-animation = &"new_animation"
+animation = &"hit"
 
 [node name="HitBox" type="Area2D" parent="."]
 unique_name_in_owner = true
