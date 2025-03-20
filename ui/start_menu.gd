@@ -14,7 +14,7 @@ func _ready() -> void:
 	option_menu.return_button.pressed.connect(_on_option_menu_return_button_pressed)
 	start_button.mouse_entered.connect(func():
 		ui_start_button_sound.playing = true
-		)
+	)
 	
 func _on_start_button_pressed():
 	SharedData.main_song_offset = audio_stream_player.get_playback_position()
