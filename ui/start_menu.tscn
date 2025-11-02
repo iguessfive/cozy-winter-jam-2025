@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3 uid="uid://cckpmj84evlq2"]
 
-[ext_resource type="Script" path="res://ui/start_menu.gd" id="1_vrg4l"]
+[ext_resource type="Script" uid="uid://bt2q1wpeasgc4" path="res://ui/start_menu.gd" id="1_vrg4l"]
 [ext_resource type="FontFile" uid="uid://dq6wu3ghxa383" path="res://pixel_fonts/elv-pixels-01.otf" id="2_b3mns"]
 [ext_resource type="FontFile" uid="uid://df5ob1sloqfes" path="res://pixel_fonts/elv-pixels-02.otf" id="3_273bw"]
 [ext_resource type="Theme" uid="uid://dhuakcuqghjsb" path="res://ui/ui_button.tres" id="4_m4e8p"]
@@ -80,10 +80,10 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_273bw")
 theme_override_font_sizes/font_size = 32
-theme_override_styles/focus = SubResource("StyleBoxFlat_u8dc7")
-theme_override_styles/hover = SubResource("StyleBoxFlat_u8dc7")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_u8dc7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_u8dc7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u8dc7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_u8dc7")
+theme_override_styles/focus = SubResource("StyleBoxFlat_u8dc7")
 text = "Start"
 
 [node name="OptionButton" type="Button" parent="Panel"]

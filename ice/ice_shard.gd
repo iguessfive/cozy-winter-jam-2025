@@ -1,7 +1,5 @@
 extends StaticBody2D
 
-
-
 @onready var ice_shard_animation: AnimatedSprite2D = %IceShardAnimation
 @onready var hit_box: Area2D = %HitBox
 
@@ -18,3 +16,4 @@ func _handle_hit(body):
 		body.global_position = reset_position
 		await ice_shard_animation.animation_finished
 		queue_free()
+

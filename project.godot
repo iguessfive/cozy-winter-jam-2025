@@ -10,9 +10,9 @@ config_version=5
 
 [application]
 
-config/name="CozyWinterJam2025"
+config/name="dodge-thee-ice"
 run/main_scene="res://ui/start_menu.tscn"
-config/features=PackedStringArray("4.3", "GL Compatibility")
+config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [audio]
@@ -23,10 +23,13 @@ buses/default_bus_layout="res://common/default_bus_layout.tres"
 
 SharedData="*res://autoloads/shared_data.gd"
 
-[display]
+[file_customization]
 
-window/size/viewport_width=864
-window/size/viewport_height=486
+folder_colors={
+"res://commons/": "red",
+"res://objects/": "red",
+"res://ui/": "red"
+}
 
 [input]
 

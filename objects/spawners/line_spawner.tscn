@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c3jn6o3m23dsb"]
+
+[ext_resource type="Script" uid="uid://bb14viarc61iu" path="res://objects/spawners/line_spawner.gd" id="1_dev8j"]
+
+[node name="LineSpawner" type="Node2D"]
+script = ExtResource("1_dev8j")
