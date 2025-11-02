@@ -7,7 +7,7 @@ extends Node2D
 @export var tile_size: int = 64 # size of each tile in pixels
 @export var init_hazard_count: int = 5 # amount to have on scene at start
 @export var max_hazards: int = 10
-@export var destroy_thereshold: int = 5 # amount of hazards to keep before removing oldest
+@export var destroy_thereshold: int = 6 # amount of hazards to keep before removing oldest
 @export var spawn_rate: float = 1.0 # hazard spawned per second
 @export var destroy_rate: float = 1.0 # hazards removed per second
 
