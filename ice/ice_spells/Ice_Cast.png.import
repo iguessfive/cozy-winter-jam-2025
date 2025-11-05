@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8ed3tjchwtq0"
-path="res://.godot/imported/Frostbite.png-43343aef8baa1ed045314b06a239ce4b.ctex"
+uid="uid://bescgsf7p57ud"
+path="res://.godot/imported/Ice_Cast.png-9a0784b5d8f249d1ea2a314c5c87d91a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ice/ice_spells/Frostbite.png"
-dest_files=["res://.godot/imported/Frostbite.png-43343aef8baa1ed045314b06a239ce4b.ctex"]
+source_file="res://ice/ice_spells/Ice_Cast.png"
+dest_files=["res://.godot/imported/Ice_Cast.png-9a0784b5d8f249d1ea2a314c5c87d91a.ctex"]
 
 [params]
 

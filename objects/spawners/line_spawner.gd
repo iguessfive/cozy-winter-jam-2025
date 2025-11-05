@@ -23,13 +23,14 @@ func _ready() -> void:
 
 	for i in init_hazard_count:
 		spawn_hazard()
-	
+
 	# dynamically adds or removes hazards as time passes
 	add_child(spawn_timer)
 	spawn_timer.timeout.connect(spawn_hazard)
 
 	add_child(destroy_timer)
 	destroy_timer.timeout.connect(remove_hazard.bind(destroy_thereshold))
+
 
 func init_timer(rate: float) -> Timer:
 	var timer = Timer.new()
@@ -38,9 +39,11 @@ func init_timer(rate: float) -> Timer:
 	timer.autostart = true
 	return timer
 
+
 func spawn_hazard() -> void:
-	# remove oldest hazard if at max
-	remove_hazard(max_hazards)
+	# don't spawn if at max
+	if spawned_hazards.size() >= max_hazards:
+		return
 
 	# get random point along line
 	var reach: Vector2 = randi_range(0, tile_reach) * direction * tile_size
@@ -57,8 +60,14 @@ func spawn_hazard() -> void:
 	add_child(hazard_instance)
 	spawned_hazards.append(hazard_instance)
 
+	hazard_instance.tree_exited.connect(
+		func() -> void:
+			spawned_hazards.erase(hazard_instance)
+			spawned_points.erase(spawn_position)
+	)
+
 func remove_hazard(limit: int) -> void:
 	if spawned_hazards.size() > limit:
 		var oldest_hazard: StaticBody2D = spawned_hazards.pop_front()
 		spawned_points.pop_front()
-		oldest_hazard.queue_free()
+		oldest_hazard.destroy()

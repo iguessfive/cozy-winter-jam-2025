@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://d228xdtjv45cm"]
+
+[ext_resource type="PackedScene" uid="uid://d0j23j47ohpxy" path="res://objects/characters/dodger/dodger.model.tscn" id="1_81yea"]
+[ext_resource type="Script" uid="uid://0erte66pjg8c" path="res://objects/characters/dodger/dodger_2d.gd" id="1_ysov5"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_otnrf"]
+viewport_path = NodePath("SubViewport")
+
+[node name="Dodger2D" type="CharacterBody2D" node_paths=PackedStringArray("model")]
+script = ExtResource("1_ysov5")
+model = NodePath("SubViewport/DodgerModel")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -36.999996)
+scale = Vector2(0.2, 0.2)
+texture = SubResource("ViewportTexture_otnrf")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+
+[node name="DodgerModel" parent="SubViewport" instance=ExtResource("1_81yea")]
+
+[node name="Camera2D" type="Camera2D" parent="."]

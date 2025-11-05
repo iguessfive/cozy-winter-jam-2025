@@ -1,0 +1,58 @@
+[gd_scene load_steps=6 format=3 uid="uid://d0j23j47ohpxy"]
+
+[ext_resource type="Script" uid="uid://uc56e6wmc57b" path="res://objects/characters/dodger/dodger.model.gd" id="1_0fmjj"]
+[ext_resource type="PackedScene" uid="uid://b787hbvuw06ry" path="res://objects/characters/dodger/3d_prototype_rig.tscn" id="1_rqpar"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xkwtu"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_dcjg6"]
+sky_material = SubResource("ProceduralSkyMaterial_xkwtu")
+
+[sub_resource type="Environment" id="Environment_ifkhc"]
+background_mode = 2
+sky = SubResource("Sky_dcjg6")
+tonemap_mode = 2
+
+[node name="DodgerModel" type="Node3D" node_paths=PackedStringArray("animation")]
+script = ExtResource("1_0fmjj")
+animation = NodePath("3DPrototypeRig/AnimationPlayer")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ifkhc")
+
+[node name="3DPrototypeRig" parent="." instance=ExtResource("1_rqpar")]
+
+[node name="Skeleton3D" parent="3DPrototypeRig/Rig_Medium" index="0"]
+bones/1/position = Vector3(0, 0.40566343, 0)
+bones/2/position = Vector3(-0.17094506, 0.11358726, 1.3923272e-08)
+bones/2/rotation = Quaternion(0.9998491, 7.426552e-08, -3.1726273e-08, 0.017373191)
+bones/3/rotation = Quaternion(0.106225125, -6.8652234e-08, 7.376965e-08, 0.9943421)
+bones/4/rotation = Quaternion(-0.45523897, 1.659818e-07, 2.250792e-09, 0.8903693)
+bones/5/rotation = Quaternion(2.1219783e-08, 0.92035496, -0.39108413, 6.450592e-08)
+bones/9/rotation = Quaternion(-0.5141214, 0.48546776, 0.4854678, 0.5141219)
+bones/10/rotation = Quaternion(1.4942598e-09, 6.228116e-08, 0.055285532, 0.99847054)
+bones/12/rotation = Quaternion(1.1999163e-09, -9.210969e-08, 5.4551956e-06, 1)
+bones/13/rotation = Quaternion(1.6805922e-09, -1.6805922e-09, 0.7071068, 0.7071067)
+bones/14/rotation = Quaternion(-0.5141215, -0.48546782, -0.48546782, 0.51412183)
+bones/15/rotation = Quaternion(1.4942598e-09, -6.228116e-08, -0.055285532, 0.99847054)
+bones/17/rotation = Quaternion(1.2001639e-09, 1.3589292e-07, -5.4551956e-06, 1)
+bones/18/rotation = Quaternion(1.6806123e-09, 1.6806123e-09, -0.7071068, 0.7071067)
+bones/19/position = Vector3(0.17094506, 0.11358726, 1.3923272e-08)
+bones/19/rotation = Quaternion(0.9998491, -7.132744e-08, -1.2042742e-08, 0.017373191)
+bones/20/rotation = Quaternion(0.106225125, 6.865221e-08, -7.3769655e-08, 0.9943421)
+bones/21/rotation = Quaternion(-0.45523897, 1.6197745e-08, -3.4356695e-08, 0.8903693)
+bones/22/rotation = Quaternion(4.775987e-08, 0.92035496, -0.39108413, 5.801563e-08)
+
+[node name="CameraPivot" type="Marker3D" parent="."]
+transform = Transform3D(0.99999994, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 1.069, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00023496151, 1.9222891)
+
+[editable path="3DPrototypeRig"]

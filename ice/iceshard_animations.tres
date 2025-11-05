@@ -1,7 +1,7 @@
-[gd_resource type="SpriteFrames" load_steps=26 format=3 uid="uid://dvpwx8ur3m3i"]
+[gd_resource type="SpriteFrames" load_steps=24 format=3 uid="uid://dvpwx8ur3m3i"]
 
-[ext_resource type="Texture2D" uid="uid://c8ed3tjchwtq0" path="res://ice/ice_spells/Frostbite.png" id="1_v28n1"]
-[ext_resource type="Texture2D" uid="uid://bh18fgwimfiy5" path="res://ice/ice_spells/Frostbite_Break.png" id="2_vrjsa"]
+[ext_resource type="Texture2D" uid="uid://c8ed3tjchwtq0" path="res://objects/hazards/ice_shard/ice_shard.png" id="1_v28n1"]
+[ext_resource type="Texture2D" uid="uid://bh18fgwimfiy5" path="res://objects/hazards/ice_shard/ice_shard_break.png" id="2_vrjsa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5t6vf"]
 atlas = ExtResource("1_v28n1")
@@ -51,14 +51,6 @@ region = Rect2(384, 96, 96, 96)
 atlas = ExtResource("1_v28n1")
 region = Rect2(480, 96, 96, 96)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3728c"]
-atlas = ExtResource("1_v28n1")
-region = Rect2(0, 192, 96, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_i7ogc"]
-atlas = ExtResource("1_v28n1")
-region = Rect2(96, 192, 96, 96)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_d0gq8"]
 atlas = ExtResource("2_vrjsa")
 region = Rect2(0, 0, 96, 96)
@@ -98,13 +90,13 @@ region = Rect2(192, 96, 96, 96)
 [resource]
 animations = [{
 "frames": [{
-"duration": 1.0,
+"duration": 2.5,
 "texture": SubResource("AtlasTexture_5t6vf")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_wf5bs")
 }, {
-"duration": 1.0,
+"duration": 1.5,
 "texture": SubResource("AtlasTexture_dntdw")
 }, {
 "duration": 1.0,
@@ -133,12 +125,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cphxx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3728c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_i7ogc")
 }],
 "loop": false,
 "name": &"cast",

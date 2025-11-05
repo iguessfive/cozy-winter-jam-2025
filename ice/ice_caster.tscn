@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://bay1e4xb66exd"]
 
 [ext_resource type="Script" uid="uid://dur10s4nlfwhg" path="res://ice/ice_caster.gd" id="1_2hvxx"]
-[ext_resource type="PackedScene" uid="uid://1gigm0qhn8yi" path="res://ice/ice_shard.tscn" id="2_yqfd6"]
+[ext_resource type="PackedScene" uid="uid://1gigm0qhn8yi" path="res://objects/hazards/ice_shard/ice_shard.tscn" id="2_yqfd6"]
 
 [node name="IceCaster" type="Node2D"]
 position = Vector2(373, 300)

@@ -2,20 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bh18fgwimfiy5"
-path="res://.godot/imported/Frostbite_Break.png-0e5a9e5787efba40dfde872e6a8317df.ctex"
+uid="uid://dwdfber2ry12w"
+path.s3tc="res://.godot/imported/mannequin_texture.png-0c1832666f5b80c5cbac9c26c8cdd95c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://ice/ice_spells/Frostbite_Break.png"
-dest_files=["res://.godot/imported/Frostbite_Break.png-0e5a9e5787efba40dfde872e6a8317df.ctex"]
+source_file="res://objects/characters/dodger/mannequin_texture.png"
+dest_files=["res://.godot/imported/mannequin_texture.png-0c1832666f5b80c5cbac9c26c8cdd95c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +38,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
