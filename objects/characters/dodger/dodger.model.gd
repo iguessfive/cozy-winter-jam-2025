@@ -26,5 +26,21 @@ func show_going_down() -> void:
 	camera_pivot.rotation = Vector3.ZERO
 
 
+func show_going_up_left() -> void:
+	camera_pivot.rotation = Vector3(0, deg_to_rad(135), 0)
+
+
+func show_going_up_right() -> void:
+	camera_pivot.rotation = Vector3(0, deg_to_rad(-135), 0)
+
+
+func show_going_down_left() -> void:
+	camera_pivot.rotation = Vector3(0, deg_to_rad(45), 0)
+
+
+func show_going_down_right() -> void:
+	camera_pivot.rotation = Vector3(0, deg_to_rad(-45), 0)
+
+
 func play_walk_animation() -> void:
 	animation.play("Walking_A")

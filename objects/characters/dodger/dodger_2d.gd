@@ -14,7 +14,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var x_direction := Input.get_axis("move_left", "move_right")
 	var y_direction := Input.get_axis("move_up", "move_down")
-	var direction = Vector2(x_direction, y_direction).normalized()
+	var direction = Vector2(x_direction, y_direction)
 
 	if direction != Vector2.ZERO:
 		model.play_walk_animation()
@@ -30,7 +30,17 @@ func _physics_process(delta: float) -> void:
 			model.show_going_up()
 		Vector2.DOWN:
 			model.show_going_down()
-	
+		Vector2(-1, -1):
+			model.show_going_up_left()
+		Vector2(1, -1):
+			model.show_going_up_right()
+		Vector2(-1, 1):
+			model.show_going_down_left()
+		Vector2(1, 1):
+			model.show_going_down_right()
+		_:
+			pass
 
-	velocity = direction * 300
+	
+	velocity = direction.normalized() * 300
 	move_and_slide()
